@@ -1,0 +1,1902 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ice Blue Cafe | Jaipur's Coolest Hangout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ice-50: #f0f9ff;
+            --ice-100: #e0f2fe;
+            --ice-200: #bae6fd;
+            --ice-300: #7dd3fc;
+            --ice-400: #38bdf8;
+            --ice-500: #0ea5e9;
+            --ice-600: #0284c7;
+            --ice-900: #0c4a6e;
+
+            --primary: #38bdf8;
+            --primary-dark: #0ea5e9;
+            --bg: #f0f9ff;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --accent: #7dd3fc;
+            --veg: #16a34a;
+            --nonveg: #dc2626;
+
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+            --shadow-lg: 0 12px 24px -6px rgb(14 165 233 / 0.14), 0 4px 8px -4px rgb(0 0 0 / 0.06);
+            --radius: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem); }
+        h2 { font-size: clamp(2rem, 3.5vw + 0.75rem, 2.85rem); }
+        h3 { font-size: clamp(1.15rem, 1.5vw + 0.75rem, 1.4rem); }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--ice-100);
+            color: var(--ice-600);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--ice-600));
+            color: white;
+            box-shadow: 0 4px 15px -3px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px -5px rgba(14, 165, 233, 0.5);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--ice-600);
+            border: 2px solid var(--ice-600);
+        }
+
+        .btn-outline:hover {
+            background: var(--ice-600);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(186, 230, 253, 0.6);
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 74px;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--primary-dark);
+        }
+
+        .logo small {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: var(--ice-100);
+            color: var(--ice-600);
+            padding: 0.2rem 0.55rem;
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-left: 0.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: var(--ice-100);
+            color: var(--ice-600);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            transition: var(--transition);
+        }
+
+        .cart-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--ice-900);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            min-width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 86vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 0;
+            overflow: hidden;
+            background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 18% 28%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 82% 72%, rgba(125, 211, 252, 0.25) 0%, transparent 42%);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ice-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(45px);
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .circle-1 {
+            width: 380px;
+            height: 380px;
+            top: 8%;
+            left: -8%;
+            background: rgba(125, 211, 252, 0.45);
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            bottom: 12%;
+            right: -5%;
+            background: rgba(56, 189, 248, 0.35);
+            animation-delay: 2s;
+        }
+
+        .circle-3 {
+            width: 220px;
+            height: 220px;
+            top: 40%;
+            left: 55%;
+            background: rgba(255, 255, 255, 0.65);
+            animation-delay: 4s;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--ice-200);
+            color: var(--ice-600);
+            padding: 0.45rem 1.15rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-content h1 span {
+            display: block;
+            margin-top: 0.3rem;
+            color: var(--primary-dark);
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin: 1.5rem auto 2.25rem;
+            max-width: 620px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-highlights {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(186, 230, 253, 0.8);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .hero-highlights div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* About */
+        .about {
+            background: var(--surface);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            font-size: 1.02rem;
+        }
+
+        .about-image {
+            position: relative;
+            height: 460px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.04);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 1.25rem;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about-badge strong {
+            display: block;
+            color: var(--ice-900);
+            font-size: 1rem;
+        }
+
+        .about-badge span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: var(--ice-50);
+            border: 1px solid var(--ice-100);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Menu */
+        .menu-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.55rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid var(--ice-200);
+            background: white;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--ice-600);
+            background: var(--ice-50);
+        }
+
+        .filter-btn.active {
+            border-color: var(--ice-600);
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--ice-600));
+            box-shadow: 0 4px 12px -2px rgba(14, 165, 233, 0.35);
+        }
+
+        .diet-toggle {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .diet-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: white;
+            border: 1px solid var(--ice-200);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .diet-btn.active {
+            border-color: var(--ice-600);
+            color: var(--ice-900);
+            background: var(--ice-100);
+        }
+
+        .diet-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            display: inline-block;
+            border: 1.5px solid currentColor;
+            position: relative;
+        }
+
+        .diet-dot::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: currentColor;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .diet-veg { color: var(--veg); }
+        .diet-nonveg { color: var(--nonveg); }
+
+        .menu-category-heading {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--ice-200);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--ice-900);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(186, 230, 253, 0.55);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            animation: cardIn 0.35s ease;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 170px;
+            border-radius: 12px;
+            background-color: var(--ice-100);
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-cat-tag {
+            position: absolute;
+            top: 0.65rem;
+            left: 0.65rem;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--ice-900);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+        }
+
+        .menu-diet-badge {
+            position: absolute;
+            top: 0.65rem;
+            right: 0.65rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.25rem 0.45rem;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .menu-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.35rem;
+            color: var(--text);
+        }
+
+        .menu-card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--ice-100);
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--ice-600);
+        }
+
+        .add-btn {
+            background: var(--ice-50);
+            border: 1px solid var(--ice-200);
+            padding: 0.4rem 0.85rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ice-600);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-family: inherit;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: white;
+        }
+
+        /* Reservations */
+        .reservations {
+            background: linear-gradient(135deg, #e0f2fe 0%, var(--bg) 100%);
+        }
+
+        .reservation-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .reservation-info {
+            background: linear-gradient(160deg, var(--ice-900), #0369a1);
+            color: #f0f9ff;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .reservation-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .reservation-info p {
+            color: #bae6fd;
+            font-size: 0.96rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            font-size: 0.95rem;
+            color: #e0f2fe;
+        }
+
+        .info-list span.icon {
+            font-size: 1.2rem;
+            line-height: 1.3;
+        }
+
+        .reservation-form {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(186, 230, 253, 0.7);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--ice-200);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--ice-50);
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .reservation-success {
+            display: none;
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .reservation-success.show {
+            display: block;
+        }
+
+        /* Location & Contact */
+        .contact-section {
+            background: var(--surface);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .contact-card {
+            background: var(--ice-50);
+            border: 1px solid var(--ice-100);
+            border-radius: var(--radius);
+            padding: 1.35rem 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: white;
+            color: var(--ice-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-card h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: var(--ice-900);
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .placeholder-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            margin-left: 0.35rem;
+            vertical-align: middle;
+        }
+
+        .map-card {
+            background: var(--ice-50);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--ice-200);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            min-height: 420px;
+        }
+
+        .map-frame {
+            width: 100%;
+            flex-grow: 1;
+            min-height: 360px;
+            border: 0;
+        }
+
+        .map-caption {
+            padding: 0.9rem 1.25rem;
+            background: white;
+            border-top: 1px solid var(--ice-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .map-caption a {
+            color: var(--ice-600);
+            font-weight: 600;
+        }
+
+        .map-caption a:hover {
+            text-decoration: underline;
+        }
+
+        /* Cart Drawer */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 1500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 380px;
+            height: 100vh;
+            background: white;
+            z-index: 1600;
+            box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--ice-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .close-cart {
+            background: var(--ice-50);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 3rem 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px solid var(--ice-100);
+        }
+
+        .cart-item-info h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .cart-item-info span {
+            font-size: 0.85rem;
+            color: var(--ice-600);
+            font-weight: 600;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid var(--ice-200);
+            background: var(--ice-50);
+            color: var(--ice-900);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--ice-100);
+            background: var(--ice-50);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--ice-900);
+            color: white;
+            padding: 0.75rem 1.35rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: #022c45;
+            color: #e0f2fe;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+        }
+
+        .footer-brand span {
+            color: var(--primary);
+        }
+
+        .footer-desc {
+            color: #bae6fd;
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.15rem;
+            color: white;
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .footer-links a,
+        .footer-links li {
+            color: #bae6fd;
+            font-size: 0.92rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .newsletter input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            margin-bottom: 0.75rem;
+            font-family: inherit;
+        }
+
+        .newsletter input::placeholder {
+            color: #94a3b8;
+        }
+
+        .newsletter button {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .newsletter button:hover {
+            background: var(--primary-dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.88rem;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .reservation-wrapper,
+            .contact-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 1.5rem 2rem 2rem;
+                gap: 1.15rem;
+                border-bottom: 1px solid var(--ice-200);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-actions .btn-primary {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .features,
+            .form-row,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 320px;
+            }
+
+            .reservation-form,
+            .reservation-info {
+                padding: 1.75rem;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">
+                ICE<span>BLUE</span> CAFE <small>Jaipur</small>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservations">Reserve Table</a></li>
+                <li><a href="#contact">Map & Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" id="open-cart" aria-label="View order list">
+                    🛒
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <a href="#reservations" class="btn btn-primary">Reserve a Table</a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-decoration">
+            <div class="ice-circle circle-1"></div>
+            <div class="ice-circle circle-2"></div>
+            <div class="ice-circle circle-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-pill">📍 Now Brewing in Jaipur, Rajasthan</div>
+                <h1>Cool Sips, Warm Bites<br><span>Heart of Jaipur</span></h1>
+                <p>Escape the Pink City sun inside our ice-blue cafe. Enjoy specialty coffees, wood-fired style pizzas, creamy pastas, desi-style Maggi, crispy garlic bread, loaded burgers, and sizzling chicken & fish starters.</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="btn btn-primary">Explore Full Menu</a>
+                    <a href="#reservations" class="btn btn-outline">Reserve a Table</a>
+                </div>
+                <div class="hero-highlights">
+                    <div>☕ Freshly Brewed Coffee</div>
+                    <div>🍕 Pizzas, Pastas & Burgers</div>
+                    <div>🍜 Classic & Cheesy Maggi</div>
+                    <div>🍗 Chicken & Fish Starters</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <span class="section-badge">Our Story</span>
+                    <h2>Jaipur's Favorite Chill Spot</h2>
+                    <p>Ice Blue Cafe brings together a breezy, serene aesthetic with the comfort food Jaipur loves. Whether you're catching up with friends over cold coffee and peri-peri chicken starters, working remotely with a hot cappuccino, or grabbing late-evening cheesy Maggi and garlic bread, there's always a table waiting for you.</p>
+                    <p>Every dish is prepared fresh to order with quality ingredients, balanced spices, and a whole lot of love.</p>
+                    <div class="features">
+                        <div class="feature-item"><span>❄️</span> Cool Air-Conditioned Lounge</div>
+                        <div class="feature-item"><span>☕</span> House-Roasted Coffee Beans</div>
+                        <div class="feature-item"><span>🥗</span> Dedicated Veg & Non-Veg Options</div>
+                        <div class="feature-item"><span>📶</span> Free Wi-Fi & Cozy Seating</div>
+                    </div>
+                </div>
+                <div class="about-image reveal">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="Ice Blue Cafe Jaipur cozy interior">
+                    <div class="about-badge">
+                        <strong>Open Daily in Jaipur</strong>
+                        <span>[Hours: e.g. 10:00 AM – 11:00 PM]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Our Menu</span>
+                <h2 class="section-title">Crafted to Crave</h2>
+                <p class="section-subtitle">Browse our full menu of coffees, pizzas, pastas, Maggi, garlic bread, burgers, chicken starters, and fish starters. Prices in INR (₹).</p>
+            </div>
+
+            <div class="menu-controls reveal">
+                <div class="menu-filters" id="menu-filters">
+                    <button class="filter-btn active" data-category="all">All Items</button>
+                    <button class="filter-btn" data-category="coffee">☕ Coffee</button>
+                    <button class="filter-btn" data-category="pizza">🍕 Pizza</button>
+                    <button class="filter-btn" data-category="pasta">🍝 Pasta</button>
+                    <button class="filter-btn" data-category="maggi">🍜 Maggi</button>
+                    <button class="filter-btn" data-category="garlic-bread">🥖 Garlic Bread</button>
+                    <button class="filter-btn" data-category="burger">🍔 Burgers</button>
+                    <button class="filter-btn" data-category="chicken-starter">🍗 Chicken Starters</button>
+                    <button class="filter-btn" data-category="fish-starter">🐟 Fish Starters</button>
+                </div>
+
+                <div class="diet-toggle">
+                    <span>Filter diet:</span>
+                    <button class="diet-btn active" data-diet="all">All</button>
+                    <button class="diet-btn" data-diet="veg"><span class="diet-dot diet-veg"></span> Veg</button>
+                    <button class="diet-btn" data-diet="nonveg"><span class="diet-dot diet-nonveg"></span> Non-Veg</button>
+                </div>
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="reservations" class="reservations section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Table Booking</span>
+                <h2 class="section-title">Reserve a Table</h2>
+                <p class="section-subtitle">Planning a coffee date, birthday hangout, or family dinner in Jaipur? Book your seat in advance.</p>
+            </div>
+
+            <div class="reservation-wrapper reveal">
+                <div class="reservation-info">
+                    <div>
+                        <h3>Skip the Wait</h3>
+                        <p>Hold your favorite corner table for up to 20 minutes past your reserved time. Walk-ins are always welcome too!</p>
+                        <ul class="info-list">
+                            <li>
+                                <span class="icon">📍</span>
+                                <div>
+                                    <strong>Location</strong><br>
+                                    [Street Address / Landmark], [Area, e.g. C-Scheme / Malviya Nagar], Jaipur, Rajasthan [PIN]
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">🕒</span>
+                                <div>
+                                    <strong>Cafe Hours</strong><br>
+                                    [Mon – Sun: 10:00 AM – 11:00 PM]
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">📞</span>
+                                <div>
+                                    <strong>Quick Call</strong><br>
+                                    [+91 XXXXX XXXXX]
+                                </div>
+                            </li>
+                            <li>
+                                <span class="icon">🎉</span>
+                                <div>
+                                    <strong>Group Bookings</strong><br>
+                                    Tables available for 1 to 12+ guests & celebrations.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reservation-form">
+                    <form id="reservation-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="res-name">Full Name</label>
+                                <input type="text" id="res-name" placeholder="e.g. Aarav Sharma" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="res-phone">Phone Number</label>
+                                <input type="tel" id="res-phone" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-email">Email Address</label>
+                            <input type="email" id="res-email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="res-date">Date</label>
+                                <input type="date" id="res-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="res-time">Time</label>
+                                <input type="time" id="res-time" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="res-guests">Number of Guests</label>
+                                <select id="res-guests" required>
+                                    <option value="1 Guest">1 Guest</option>
+                                    <option value="2 Guests" selected>2 Guests</option>
+                                    <option value="3-4 Guests">3 – 4 Guests</option>
+                                    <option value="5-6 Guests">5 – 6 Guests</option>
+                                    <option value="7-10 Guests">7 – 10 Guests</option>
+                                    <option value="10+ Guests">10+ Guests (Group)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="res-seating">Seating Preference</label>
+                                <select id="res-seating">
+                                    <option value="No Preference">No Preference</option>
+                                    <option value="Indoor AC">Indoor AC Lounge</option>
+                                    <option value="Window Seat">Window Seat</option>
+                                    <option value="Outdoor / Terrace">Outdoor / Terrace</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-message">Special Requests (Optional)</label>
+                            <textarea id="res-message" rows="2" placeholder="Birthday setup, allergies, high chair, etc."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.95rem;">Confirm Table Request</button>
+                        <div class="reservation-success" id="reservation-success"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Find Us</span>
+                <h2 class="section-title">Location & Contact Details</h2>
+                <p class="section-subtitle">Visit us in Jaipur. Exact street address and contact placeholders below can be updated once finalized.</p>
+            </div>
+
+            <div class="contact-grid reveal">
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Cafe Address <span class="placeholder-tag">Placeholder</span></h4>
+                            <p>[Shop / Building No., Street Name]<br>[Locality, e.g., C-Scheme / Malviya Nagar]<br>Jaipur, Rajasthan – [302XXX]</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone / WhatsApp <span class="placeholder-tag">Placeholder</span></h4>
+                            <p>Call: [+91 XXXXX XXXXX]<br>WhatsApp: [+91 XXXXX XXXXX]</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>Email <span class="placeholder-tag">Placeholder</span></h4>
+                            <p>[hello@icebluecafejaipur.com]</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <h4>Opening Hours <span class="placeholder-tag">Placeholder</span></h4>
+                            <p>Monday – Sunday: [10:00 AM – 11:00 PM]<br>Last kitchen order: [10:30 PM]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-card">
+                    <iframe
+                        class="map-frame"
+                        title="Map of Jaipur, Rajasthan"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://maps.google.com/maps?q=Jaipur,Rajasthan,India&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                    </iframe>
+                    <div class="map-caption">
+                        <span>Showing Jaipur, Rajasthan (replace embed with exact pin once address is confirmed).</span>
+                        <a href="https://maps.google.com/?q=Jaipur,Rajasthan,India" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide-over Order Cart -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Your Order">
+        <div class="cart-header">
+            <h3>Your Table Order</h3>
+            <button class="close-cart" id="close-cart" aria-label="Close order drawer">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">Your order list is empty.<br>Tap <strong>+ Add</strong> on any menu item!</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Estimated Total</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button class="btn btn-primary" id="cart-reserve-btn" style="width: 100%;">Reserve Table with These Items</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">ICE<span>BLUE</span> CAFE</div>
+                    <p class="footer-desc">Jaipur's refreshing cafe destination for specialty coffee, pizzas, pastas, Maggi, garlic bread, burgers, and sizzling chicken & fish starters.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-title">Explore</div>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#menu">Full Menu</a></li>
+                        <li><a href="#reservations">Reserve a Table</a></li>
+                        <li><a href="#contact">Map & Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-title">Contact (Placeholders)</div>
+                    <ul>
+                        <li>📍 [Area Name], Jaipur, RJ [302XXX]</li>
+                        <li>📞 [+91 XXXXX XXXXX]</li>
+                        <li>✉️ [hello@icebluecafejaipur.com]</li>
+                        <li>🕒 [10:00 AM – 11:00 PM Daily]</li>
+                    </ul>
+                </div>
+                <div class="newsletter">
+                    <div class="footer-title">Get Cafe Updates</div>
+                    <form id="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Ice Blue Cafe Jaipur. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const categoryMeta = {
+            'coffee': { label: 'Coffee', emoji: '☕' },
+            'pizza': { label: 'Pizza', emoji: '🍕' },
+            'pasta': { label: 'Pasta', emoji: '🍝' },
+            'maggi': { label: 'Maggi', emoji: '🍜' },
+            'garlic-bread': { label: 'Garlic Bread', emoji: '🥖' },
+            'burger': { label: 'Burgers', emoji: '🍔' },
+            'chicken-starter': { label: 'Chicken Starters', emoji: '🍗' },
+            'fish-starter': { label: 'Fish Starters', emoji: '🐟' }
+        };
+
+        const menuItems = [
+            // Coffee
+            { id: 1, name: "Classic Cold Coffee", category: "coffee", diet: "veg", price: 149, desc: "Thick, creamy blended cold coffee topped with a dusting of cocoa.", image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "Hot Cappuccino", category: "coffee", diet: "veg", price: 139, desc: "Rich double espresso balanced with velvety steamed milk and foam.", image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Cafe Latte", category: "coffee", diet: "veg", price: 149, desc: "Smooth espresso poured over gently steamed milk with light microfoam.", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4a6dd7?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "Hazelnut Iced Latte", category: "coffee", diet: "veg", price: 179, desc: "Chilled espresso over ice with roasted hazelnut syrup and milk.", image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "Dark Chocolate Mocha", category: "coffee", diet: "veg", price: 169, desc: "Bold espresso fused with dark chocolate ganache and steamed milk.", image: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Espresso / Americano", category: "coffee", diet: "veg", price: 119, desc: "Pure, aromatic single-origin shot served straight or over hot water.", image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=500&q=80" },
+
+            // Pizza
+            { id: 7, name: "Classic Margherita Pizza", category: "pizza", diet: "veg", price: 249, desc: "San Marzano-style tomato sauce, fresh mozzarella, and sweet basil.", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80" },
+            { id: 8, name: "Farmhouse Veggie Pizza", category: "pizza", diet: "veg", price: 299, desc: "Loaded with bell peppers, sweet corn, onions, olives, and jalapenos.", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" },
+            { id: 9, name: "Tandoori Paneer Pizza", category: "pizza", diet: "veg", price: 329, desc: "Smoky marinated paneer cubes, red onions, capsicum, and mint drizzle.", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80" },
+            { id: 10, name: "BBQ Chicken Pizza", category: "pizza", diet: "nonveg", price: 369, desc: "Tender BBQ chicken chunks, caramelized onions, and melted mozzarella.", image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=500&q=80" },
+
+            // Pasta
+            { id: 11, name: "White Sauce Alfredo Pasta", category: "pasta", diet: "veg", price: 249, desc: "Creamy garlic parmesan sauce tossed with penne and exotic veggies.", image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=500&q=80" },
+            { id: 12, name: "Red Sauce Arrabbiata Pasta", category: "pasta", diet: "veg", price: 229, desc: "Spicy tomato garlic sauce with chili flakes, herbs, and olives.", image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=500&q=80" },
+            { id: 13, name: "Pink Sauce Rose Pasta", category: "pasta", diet: "veg", price: 259, desc: "Best of both worlds—tangy tomato fused with rich creamy sauce.", image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=500&q=80" },
+            { id: 14, name: "Creamy Chicken Pesto Pasta", category: "pasta", diet: "nonveg", price: 319, desc: "Grilled herb chicken and penne folded in silky basil pesto cream.", image: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=500&q=80" },
+
+            // Maggi
+            { id: 15, name: "Classic Masala Maggi", category: "maggi", diet: "veg", price: 99, desc: "Jaipur's all-time favorite noodles cooked with extra masala magic.", image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=500&q=80" },
+            { id: 16, name: "Loaded Cheese Maggi", category: "maggi", diet: "veg", price: 139, desc: "Hot masala Maggi finished with butter and a generous melt of cheese.", image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80" },
+            { id: 17, name: "Veggie Tadka Maggi", category: "maggi", diet: "veg", price: 129, desc: "Sauteed onions, tomatoes, peas, corn, and green chilies tossed in.", image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80" },
+            { id: 18, name: "Chicken Peri-Peri Maggi", category: "maggi", diet: "nonveg", price: 179, desc: "Spicy peri-peri Maggi topped with juicy pan-seared chicken strips.", image: "https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=500&q=80" },
+
+            // Garlic Bread
+            { id: 19, name: "Classic Butter Garlic Bread", category: "garlic-bread", diet: "veg", price: 129, desc: "Toasted baguette slices brushed with herb-infused garlic butter.", image: "https://images.unsplash.com/photo-1573140401552-3fab0b24306f?auto=format&fit=crop&w=500&q=80" },
+            { id: 20, name: "Cheese Garlic Bread", category: "garlic-bread", diet: "veg", price: 159, desc: "Golden garlic bread generously topped with bubbling mozzarella cheese.", image: "https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=500&q=80" },
+            { id: 21, name: "Corn & Jalapeno Garlic Bread", category: "garlic-bread", diet: "veg", price: 179, desc: "Cheesy garlic bread finished with sweet corn and zesty jalapenos.", image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=500&q=80" },
+            { id: 22, name: "Stuffed Garlic Bread", category: "garlic-bread", diet: "veg", price: 199, desc: "Soft baked fold-over bread stuffed with cheese, corn, and oregano.", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80" },
+
+            // Burgers
+            { id: 23, name: "Crispy Aloo Tikki Burger", category: "burger", diet: "veg", price: 119, desc: "Spiced potato patty, crisp lettuce, tomatoes, onions, and tangy mayo.", image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=500&q=80" },
+            { id: 24, name: "Paneer Crunch Burger", category: "burger", diet: "veg", price: 179, desc: "Crunchy marinated paneer fillet with cheese slice and smoky chipotle mayo.", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" },
+            { id: 25, name: "Crispy Chicken Burger", category: "burger", diet: "nonveg", price: 199, desc: "Golden fried chicken patty layered with slaw, pickles, and house sauce.", image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=500&q=80" },
+            { id: 26, name: "Double Cheese Grilled Burger", category: "burger", diet: "nonveg", price: 249, desc: "Juicy grilled chicken patty, double cheddar, caramelized onions & BBQ glaze.", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=500&q=80" },
+
+            // Chicken Starters
+            { id: 27, name: "Crispy Chicken Strips", category: "chicken-starter", diet: "nonveg", price: 259, desc: "Tender breaded chicken tenders served with garlic aioli & honey mustard.", image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80" },
+            { id: 28, name: "Peri-Peri Chicken Wings", category: "chicken-starter", diet: "nonveg", price: 279, desc: "Crispy tossed wings coated in fiery house peri-peri spice blend.", image: "https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=500&q=80" },
+            { id: 29, name: "Chilli Chicken (Dry)", category: "chicken-starter", diet: "nonveg", price: 289, desc: "Wok-tossed chicken bites with bell peppers, spring onions & soy-chili glaze.", image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=500&q=80" },
+            { id: 30, name: "BBQ Chicken Skewers", category: "chicken-starter", diet: "nonveg", price: 299, desc: "Char-grilled smoky chicken skewers glazed with sweet & tangy BBQ sauce.", image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80" },
+
+            // Fish Starters
+            { id: 31, name: "Crispy Fish Fingers", category: "fish-starter", diet: "nonveg", price: 299, desc: "Golden crumb-fried fish fingers served hot with creamy tartar sauce.", image: "https://images.unsplash.com/photo-1579208575657-c595a05383b7?auto=format&fit=crop&w=500&q=80" },
+            { id: 32, name: "Lemon Butter Grilled Fish", category: "fish-starter", diet: "nonveg", price: 349, desc: "Flaky fish fillet pan-seared in garlic lemon butter and fresh herbs.", image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=500&q=80" },
+            { id: 33, name: "Amritsari Fish Bites", category: "fish-starter", diet: "nonveg", price: 329, desc: "Ajwain-spiced crispy fried fish bites served with mint chutney & onions.", image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80" },
+            { id: 34, name: "Chilli Garlic Fish", category: "fish-starter", diet: "nonveg", price: 339, desc: "Crisp fish cubes tossed in aromatic roasted garlic, chilies & peppers.", image: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        let activeCategory = 'all';
+        let activeDiet = 'all';
+        let cart = [];
+
+        const menuGrid = document.getElementById('menu-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const dietBtns = document.querySelectorAll('.diet-btn');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartTotalEl = document.getElementById('cart-total');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const toastEl = document.getElementById('toast');
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        }
+
+        function createMenuCard(item) {
+            const card = document.createElement('div');
+            card.className = 'menu-card';
+            const meta = categoryMeta[item.category];
+            const dietClass = item.diet === 'veg' ? 'diet-veg' : 'diet-nonveg';
+            const dietTitle = item.diet === 'veg' ? 'Vegetarian' : 'Non-Vegetarian';
+
+            card.innerHTML = `
+                <div class="menu-image" style="background-image: url('${item.image}');">
+                    <span class="menu-cat-tag">${meta.emoji} ${meta.label}</span>
+                    <span class="menu-diet-badge" title="${dietTitle}">
+                        <span class="diet-dot ${dietClass}"></span>
+                    </span>
+                </div>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+                <div class="menu-footer">
+                    <span class="price">₹${item.price}</span>
+                    <button class="add-btn" data-id="${item.id}" aria-label="Add ${item.name}">+ Add</button>
+                </div>
+            `;
+            card.querySelector('.add-btn').addEventListener('click', () => addToCart(item.id));
+            return card;
+        }
+
+        function renderMenu() {
+            menuGrid.innerHTML = '';
+            const filtered = menuItems.filter(item => {
+                const matchCat = activeCategory === 'all' || item.category === activeCategory;
+                const matchDiet = activeDiet === 'all' || item.diet === activeDiet;
+                return matchCat && matchDiet;
+            });
+
+            if (filtered.length === 0) {
+                menuGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+                        No items match this filter combination. Try switching to <strong>All</strong>!
+                    </div>
+                `;
+                return;
+            }
+
+            if (activeCategory === 'all') {
+                Object.keys(categoryMeta).forEach(catKey => {
+                    const group = filtered.filter(i => i.category === catKey);
+                    if (group.length > 0) {
+                        const heading = document.createElement('h3');
+                        heading.className = 'menu-category-heading';
+                        heading.innerHTML = `<span>${categoryMeta[catKey].emoji}</span> ${categoryMeta[catKey].label}`;
+                        menuGrid.appendChild(heading);
+                        group.forEach(item => menuGrid.appendChild(createMenuCard(item)));
+                    }
+                });
+            } else {
+                filtered.forEach(item => menuGrid.appendChild(createMenuCard(item)));
+            }
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(m => m.id === id);
+            if (!item) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Added "${item.name}" to your table order`);
+        }
+
+        function changeQty(id, delta) {
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            cartCountEl.textContent = totalQty;
+            cartTotalEl.textContent = `₹${totalPrice}`;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `<div class="cart-empty">Your order list is empty.<br>Tap <strong>+ Add</strong> on any menu item!</div>`;
+                return;
+            }
+
+            cartItemsEl.innerHTML = '';
+            cart.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <span>₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</span>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" data-action="dec">−</button>
+                        <strong>${item.qty}</strong>
+                        <button class="qty-btn" data-action="inc">+</button>
+                    </div>
+                `;
+                row.querySelector('[data-action="dec"]').addEventListener('click', () => changeQty(item.id, -1));
+                row.querySelector('[data-action="inc"]').addEventListener('click', () => changeQty(item.id, 1));
+                cartItemsEl.appendChild(row);
+            });
+        }
+
+        function openCart() {
+            cartDrawer.classList.add('open');
+            cartOverlay.classList.add('open');
+        }
+
+        function closeCart() {
+            cartDrawer.classList.remove('open');
+            cartOverlay.classList.remove('open');
+        }
+
+        document.getElementById('open-cart').addEventListener('click', openCart);
+        document.getElementById('close-cart').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        document.getElementById('cart-reserve-btn').addEventListener('click', () => {
+            const msgField = document.getElementById('res-message');
+            if (cart.length > 0) {
+                const summary = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
+                msgField.value = `Pre-selected items: ${summary}`;
+            }
+            closeCart();
+            document.getElementById('reservations').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.dataset.category;
+                renderMenu();
+            });
+        });
+
+        dietBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                dietBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeDiet = btn.dataset.diet;
+                renderMenu();
+            });
+        });
+
+        renderMenu();
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.textContent = '☰';
+            });
+        });
+
+        // Default reservation date to today
+        const dateInput = document.getElementById('res-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
+
+        // Reservation form submission
+        const resForm = document.getElementById('reservation-form');
+        const resSuccess = document.getElementById('reservation-success');
+        resForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = resForm.querySelector('button[type="submit"]');
+            const name = document.getElementById('res-name').value;
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const guests = document.getElementById('res-guests').value;
+
+            const originalText = btn.textContent;
+            btn.textContent = 'Sending Request...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                resSuccess.textContent = `Thank you, ${name}! Your table request for ${guests} on ${date} at ${time} has been received. Our Jaipur cafe team will confirm shortly.`;
+                resSuccess.classList.add('show');
+                resForm.reset();
+                dateInput.value = today;
+                btn.textContent = originalText;
+                btn.disabled = false;
+                showToast('Table reservation request sent!');
+            }, 800);
+        });
+
+        // Newsletter
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Subscribed to Ice Blue Cafe Jaipur updates!');
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
